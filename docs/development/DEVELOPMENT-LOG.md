@@ -147,3 +147,32 @@ The repository tree contains 131 entries and includes:
 - Artifact retention is limited to two days.
 - Workflow permissions are read-only for repository contents.
 - No application source files are changed by this workflow.
+
+
+## 2026-12-18 — EDI-DL-0007: Sandbox compilation and test validation
+
+**Type:** Validation / build verification  
+**Status:** Partial validation completed; environment dependency limitations recorded
+
+### Source acquisition
+- Retrieved the exact branch snapshot from commit `766cb3a40e95b01b739a18a2912b8393632d5c0f` through a short-lived GitHub Actions source artifact.
+- Extracted the full source tree into the isolated ChatGPT working sandbox.
+- Source archive SHA-256: `960920485d546b57aecb67fb40b8e2ac397a93ffaf46224695da016b4d33dd77`.
+
+### Results
+- Python `compileall` across `app/` and `tests/`: **PASS**.
+- Focused tests for database engine configuration and XLSX/PPTX extraction: **5 passed**.
+- Full pytest collection: **BLOCKED** because the sandbox lacks the declared `openai` and `mcp` runtime packages and external package registries are unreachable.
+- Frontend `npm run build`: **BLOCKED** because npm dependencies could not be fully installed; npm registry DNS/network is unavailable and the local npm cache lacks `zip-stream@4.1.1`.
+- Poetry executable could not be run due sandbox permission restrictions.
+
+### Existing test-suite defects observed
+A separately isolated run of the legacy `test_simplified.py` module reported existing fixture/API mismatches:
+- Tests instantiate `Tag(name=...)`, while the current model requires a different field.
+- Tests instantiate `TagCreate(name=...)`, while the current schema requires `tag`.
+- A test calls `PostProcessorAgent._decide_additional_processing`, which is not present in the current implementation.
+These are existing test/code contract inconsistencies and were not silently changed as part of this validation pass.
+
+### Next action
+- Re-run full backend and frontend validation in an environment with package registry access or a pre-populated dependency cache.
+- Repair legacy test/model contract mismatches in a separate, reviewed change before treating the complete suite as green.
