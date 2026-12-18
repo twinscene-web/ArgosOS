@@ -115,7 +115,7 @@ function createWindow() {
 
   // Show branded loading screen while backend starts
   mainWindow.loadURL(
-    "data:text/html,<!DOCTYPE html><html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{background:%230f172a;display:flex;align-items:center;justify-content:center;height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.c{text-align:center;color:%23e2e8f0}.icon{width:80px;height:80px;background:linear-gradient(135deg,%233b82f6,%236366f1);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:40px;font-weight:700;color:%23fff}h1{font-size:32px;font-weight:700;margin-bottom:8px;color:%23f8fafc}p{color:%2394a3b8;font-size:16px}.dots::after{content:'...';animation:d 1.5s steps(3,end) infinite}@keyframes d{0%,33%{content:'.'}34%,66%{content:'..'}67%,100%{content:'...'}}</style></head><body><div class=c><div class=icon>A</div><h1>ArgosOS</h1><p>Starting<span class=dots></span></p></div></body></html>"
+    "data:text/html,<!DOCTYPE html><html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{background:%230f172a;display:flex;align-items:center;justify-content:center;height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.c{text-align:center;color:%23e2e8f0}.icon{width:80px;height:80px;background:linear-gradient(135deg,%233b82f6,%236366f1);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:40px;font-weight:700;color:%23fff}h1{font-size:32px;font-weight:700;margin-bottom:8px;color:%23f8fafc}p{color:%2394a3b8;font-size:16px}.dots::after{content:'...';animation:d 1.5s steps(3,end) infinite}@keyframes d{0%,33%{content:'.'}34%,66%{content:'..'}67%,100%{content:'...'}}</style></head><body><div class=c><div class=icon>A</div><h1>Evexia Document Intelligence</h1><p>Starting<span class=dots></span></p></div></body></html>"
   );
 
   mainWindow.once('ready-to-show', () => mainWindow && mainWindow.show());
@@ -135,7 +135,7 @@ async function loadApp() {
 
   if (!ready) {
     mainWindow.loadURL(
-      "data:text/html,<!DOCTYPE html><html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{background:%230f172a;display:flex;align-items:center;justify-content:center;height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.c{text-align:center;color:%23e2e8f0;max-width:480px;padding:24px}h1{font-size:24px;font-weight:700;color:%23ef4444;margin-bottom:12px}p{color:%2394a3b8;line-height:1.6}button{margin-top:20px;padding:10px 24px;background:%233b82f6;color:%23fff;border:none;border-radius:8px;font-size:15px;cursor:pointer}button:hover{background:%232563eb}</style></head><body><div class=c><h1>Backend Failed to Start</h1><p>ArgosOS could not start the Python backend. Ensure Python and all dependencies are installed.</p><button onclick=location.reload()>Retry</button></div></body></html>"
+      "data:text/html,<!DOCTYPE html><html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{background:%230f172a;display:flex;align-items:center;justify-content:center;height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.c{text-align:center;color:%23e2e8f0;max-width:480px;padding:24px}h1{font-size:24px;font-weight:700;color:%23ef4444;margin-bottom:12px}p{color:%2394a3b8;line-height:1.6}button{margin-top:20px;padding:10px 24px;background:%233b82f6;color:%23fff;border:none;border-radius:8px;font-size:15px;cursor:pointer}button:hover{background:%232563eb}</style></head><body><div class=c><h1>Backend Failed to Start</h1><p>Evexia Document Intelligence could not start the Python backend. Ensure Python and all dependencies are installed.</p><button onclick=location.reload()>Retry</button></div></body></html>"
     );
     return;
   }
@@ -227,12 +227,12 @@ function createMenu() {
       label: 'Help',
       submenu: [
         {
-          label: 'About ArgosOS',
+          label: 'About Evexia Document Intelligence',
           click: () => {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
-              title: 'About ArgosOS',
-              message: 'ArgosOS',
+              title: 'About Evexia Document Intelligence',
+              message: 'Evexia Document Intelligence',
               detail: `Version ${app.getVersion()}\n\nIntelligent document management with AI-powered analysis.`,
             });
           },
