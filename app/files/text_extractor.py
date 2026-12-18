@@ -35,6 +35,18 @@ except ImportError:
 
 from app.constants import TEXT_ENCODINGS
 
+try:
+    from openpyxl import load_workbook
+    OPENPYXL_AVAILABLE = True
+except ImportError:
+    OPENPYXL_AVAILABLE = False
+
+try:
+    from pptx import Presentation
+    PPTX_AVAILABLE = True
+except ImportError:
+    PPTX_AVAILABLE = False
+
 
 class TextExtractor:
     """Handles text extraction from various file formats"""
@@ -53,6 +65,8 @@ class TextExtractor:
         # Documents
         'application/pdf': 'pdf',
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx',
         
         # Text files
         'text/plain': 'text',
@@ -111,6 +125,10 @@ class TextExtractor:
                 return self._extract_from_pdf(file_data)
             elif extraction_method == 'docx':
                 return self._extract_from_docx(file_data)
+            elif extraction_method == 'xlsx':
+                return self._extract_from_xlsx(file_data)
+            elif extraction_method == 'pptx':
+                return self._extract_from_pptx(file_data)
             elif extraction_method == 'text':
                 return self._extract_from_text(file_data)
             else:
@@ -186,6 +204,51 @@ class TextExtractor:
             logger.error(f"OCR extraction failed: {e}")
             return None
     
+    def _extract_from_xlsx(self, file_data: bytes) -> Optional[str]:
+        """Extract visible cell values from Excel without executing macros."""
+        if not OPENPYXL_AVAILABLE:
+            logger.error("openpyxl is required to extract XLSX files")
+            return None
+
+        workbook = load_workbook(BytesIO(file_data), read_only=True, data_only=True)
+        sections: list[str] = []
+        try:
+            for worksheet in workbook.worksheets:
+                rows: list[str] = []
+                for row in worksheet.iter_rows(values_only=True):
+                    values = [str(value).strip() for value in row if value is not None and str(value).strip()]
+                    if values:
+                        rows.append(" | ".join(values))
+                if rows:
+                    sections.append(f"Sheet: {worksheet.title}\n" + "\n".join(rows))
+        finally:
+            workbook.close()
+        return "\n\n".join(sections) if sections else ""
+
+    def _extract_from_pptx(self, file_data: bytes) -> Optional[str]:
+        """Extract slide text and table contents from PowerPoint."""
+        if not PPTX_AVAILABLE:
+            logger.error("python-pptx is required to extract PPTX files")
+            return None
+
+        presentation = Presentation(BytesIO(file_data))
+        slides: list[str] = []
+        for slide_number, slide in enumerate(presentation.slides, start=1):
+            parts: list[str] = []
+            for shape in slide.shapes:
+                if getattr(shape, "has_text_frame", False):
+                    value = shape.text.strip()
+                    if value:
+                        parts.append(value)
+                if getattr(shape, "has_table", False):
+                    for row in shape.table.rows:
+                        values = [cell.text.strip() for cell in row.cells]
+                        if any(values):
+                            parts.append(" | ".join(values))
+            if parts:
+                slides.append(f"Slide {slide_number}:\n" + "\n".join(parts))
+        return "\n\n".join(slides) if slides else ""
+
     def _extract_from_pdf(self, file_data: bytes) -> Optional[str]:
         """Extract text from PDF using direct text extraction (no OCR)"""
         try:
