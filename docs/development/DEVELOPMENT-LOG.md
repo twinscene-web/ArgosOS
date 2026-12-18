@@ -65,3 +65,20 @@ The repository tree contains 131 entries and includes:
 8. Add Microsoft Graph/Outlook connector while retaining generic IMAP.
 9. Implement user-scoped provider key settings and secure encryption.
 10. Add integration/e2e tests and verify Windows packaging.
+
+
+## 2026-12-18 — EDI-DL-0002: Initial Evexia product branding pass
+
+**Type:** Code / product identity  
+**Status:** Changes committed; build validation pending  
+**Files updated:** `README.md`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/electron/main.js`, `app/main.py`, `app/mcp/server.py`, `pyproject.toml`.
+
+- Replaced the root project overview with Evexia Document Intelligence product scope and documented the retained Agent, MCP, API-key, and email capabilities.
+- Updated Electron product name and Windows application ID to `com.evexia.documentintelligence`.
+- Updated the frontend package and lockfile root package names consistently.
+- Updated FastAPI title, description, root response, and health response branding.
+- Updated MCP server identity and user-facing tool descriptions while retaining the existing `argos_*` tool identifiers for compatibility during the migration.
+- Added an `evexia-mcp` Poetry command while keeping the upstream `argos-mcp` command as a compatibility alias.
+- Preserved the upstream MIT LICENSE unchanged.
+- No feature modules were deleted.
+- Build, lint, and test execution remain pending because this GitHub workflow can commit and inspect source but does not execute the repository's Python/Node build commands.
