@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Database
-    database_url: str = "sqlite:///./argos.db"
+    database_url: str = "sqlite:///./data/argos.db"
     
     # File storage
     data_dir: Path = Path("./data")
