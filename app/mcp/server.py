@@ -1,4 +1,4 @@
-"""Local MCP server exposing ArgosOS document and email tools."""
+"""Local MCP server exposing Evexia document and email tools."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from mcp.server import MCPServer
 
 from app.tools import ArgosToolService
 
-mcp = MCPServer("ArgosOS")
+mcp = MCPServer("Evexia Document Intelligence")
 
 
 def _service() -> ArgosToolService:
@@ -15,7 +15,7 @@ def _service() -> ArgosToolService:
 
 @mcp.tool()
 def argos_list_documents(limit: int = 50, offset: int = 0) -> dict:
-    """List locally stored ArgosOS documents and their metadata."""
+    """List locally stored Evexia documents and their metadata."""
     return _service().list_documents(limit=limit, offset=offset)
 
 
@@ -27,13 +27,13 @@ def argos_search_documents(query: str, limit: int = 20) -> dict:
 
 @mcp.tool()
 def argos_get_document_text(document_id: str, max_characters: int = 100_000) -> dict:
-    """Read extracted text for one local document by its ArgosOS ID."""
+    """Read extracted text for one local document by its Evexia document ID."""
     return _service().get_document_text(document_id=document_id, max_characters=max_characters)
 
 
 @mcp.tool()
 def argos_list_tags() -> dict:
-    """List all tags in the local ArgosOS library."""
+    """List all tags in the local Evexia library."""
     return _service().list_tags()
 
 
@@ -58,7 +58,7 @@ def argos_email_sync(
     include_attachments: bool = True,
     mark_seen: bool = False,
 ) -> dict:
-    """Import email bodies and supported attachments into ArgosOS.
+    """Import email bodies and supported attachments into Evexia Document Intelligence.
 
     Messages remain unread unless mark_seen is explicitly set to true.
     """
