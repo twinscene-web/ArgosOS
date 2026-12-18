@@ -1,8 +1,8 @@
 [tool.poetry]
-name = "argos-os"
+name = "evexia-document-intelligence"
 version = "1.0.0"
-description = "Intelligent file analysis and document management system"
-authors = ["ArgosOS Team"]
+description = "Evexia AI-assisted document intake, archiving, and search"
+authors = ["Evexia Engineering"]
 readme = "README.md"
 packages = [{include = "app"}]
 
@@ -26,7 +26,7 @@ PyMuPDF = "^1.26.4"
 mcp = ">=2,<3"
 
 [tool.poetry.scripts]
-argos-mcp = "app.mcp.server:main"
+argos-mcp = "app.mcp.server:main"\nevexia-mcp = "app.mcp.server:main"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.4.3"
