@@ -1,0 +1,67 @@
+# Evexia Document Intelligence — Development Log
+
+This file is the chronological record of material product, architecture, security, and code changes made on the Evexia customization branch. Update this log in the same change set as every material implementation update.
+
+## 2026-12-18 — EDI-DL-0001: Fork accepted and initial source audit
+
+**Type:** Repository / engineering audit  
+**Status:** Completed; implementation baseline established  
+**Branch:** `evexia/productization-mvp`  
+**Upstream:** `coconinja2/ArgosOS`  
+**Fork:** `twinscene-web/ArgosOS`
+
+### Repository verification
+- Verified that `twinscene-web/ArgosOS` is a GitHub fork and its parent is `coconinja2/ArgosOS`.
+- Verified default branch `main` and pinned initial commit `d40918122dcc38fdd0da9a0a51870fad591de07a`.
+- Created isolated branch `evexia/productization-mvp` from `main`. The upstream baseline branch remains untouched.
+
+### Source inventory
+The repository tree contains 131 entries and includes:
+- FastAPI backend under `app/`.
+- Agent implementations: IngestAgent, RetrievalAgent, PostProcessorAgent.
+- SQLAlchemy models, CRUD, and Alembic migration.
+- OpenAI provider abstraction and encrypted local API-key endpoints.
+- Generic IMAP ingestion and email preview/sync operations.
+- MCP server and shared `ArgosToolService` for document and email tools.
+- React + TypeScript + Vite renderer and Electron main/preload processes.
+- Python and frontend tests, CI build workflow, Docker/build scripts, and MIT license.
+
+### Confirmed reusable capabilities
+- Agent classes and shared service seam.
+- MCP server and document/email tools.
+- IMAP connector with preview-first behavior and messages remaining unread by default.
+- OpenAI provider abstraction and encrypted API-key storage pattern.
+- File hashing, validation, extraction, and local document library.
+- Electron secure context-isolation/preload foundation and React renderer.
+
+### Material gaps and risks identified
+1. **Storage architecture:** current database engine hardcodes SQLite in `app/db/engine.py`, despite a configurable `DATABASE_URL` setting. Local content-addressed blob storage is the current system of record. This needs an explicit adapter/migration for cloud PostgreSQL and SharePoint; it must not be replaced by a superficial environment-variable change.
+2. **Authentication:** current backend endpoints have no user authentication. This is acceptable only in the original localhost-only design and is not acceptable for the planned cloud service or remotely accessible MCP. Identity and per-user authorization are prerequisites for cloud exposure.
+3. **API keys:** current key encryption uses a local generated Fernet key file and a shared key file. The existing unauthenticated API-key endpoints must not be exposed in a multi-user deployment. Personal keys require user scoping and managed encryption/key rotation.
+4. **Email:** generic IMAP is present and useful, but credentials currently come from environment configuration. Multi-user mailbox credentials and Microsoft Graph delegated OAuth are not implemented.
+5. **MCP:** current MCP server is a local stdio server and tools call a local service. Preserve this capability, then introduce authenticated identity/access context before remote deployment.
+6. **AI provider:** some agent/search code hardcodes model names and reaches into provider client internals. Normalize provider/model selection and structured outputs behind the provider interface.
+7. **Extraction coverage:** current extractor supports PDF, DOCX, text, and image OCR. XLSX and PPTX are not currently implemented despite being part of the Evexia MVP requirement.
+8. **Electron runtime:** current main process launches a local Python backend. The Evexia hybrid design must separate local file staging/desktop integration from cloud API operation; do not blindly package a local backend as the production cloud architecture.
+9. **Build metadata:** package, app ID, user-facing strings, and MCP server identity still use ArgosOS branding.
+10. **Validation:** source review is not a test run. No Python tests, npm build, Windows installer build, or runtime security test has been executed in this environment.
+
+### Implementation policy
+- Preserve MCP, Agents, API-key configuration, and Email/IMAP.
+- Preserve upstream MIT LICENSE and applicable copyright notices.
+- Keep `main` as upstream baseline; work only on this feature branch.
+- Do not delete a module until imports, tests, and runtime dependencies are checked.
+- Use small, reviewable commits and update this log with each material change.
+- Do not expose cloud APIs, MCP, or personal-key endpoints until authentication and document-level authorization are implemented.
+
+### Next sequence
+1. Rebrand product/package metadata without changing core behavior.
+2. Create an Evexia code ownership and module migration matrix.
+3. Refactor backend configuration/database abstraction for local development and cloud PostgreSQL.
+4. Design authenticated user identity and connector credential boundaries.
+5. Implement SharePoint document storage adapter and archive review workflow.
+6. Extend extraction to XLSX/PPTX.
+7. Adapt MCP to shared services and authenticated access context; keep local stdio mode for development.
+8. Add Microsoft Graph/Outlook connector while retaining generic IMAP.
+9. Implement user-scoped provider key settings and secure encryption.
+10. Add integration/e2e tests and verify Windows packaging.
