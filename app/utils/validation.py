@@ -18,7 +18,7 @@ class FileValidator:
     
     # Allowed file extensions
     ALLOWED_EXTENSIONS = {
-        '.pdf', '.txt', '.docx', '.doc', '.md', '.csv',
+        '.pdf', '.txt', '.docx', '.xlsx', '.pptx', '.doc', '.md', '.csv',
         '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.webp'
     }
     
@@ -28,6 +28,8 @@ class FileValidator:
         'image/bmp', 'image/tiff', 'image/webp',
         'application/pdf', 
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
         'text/plain', 'text/markdown', 'text/csv'
     }
     
