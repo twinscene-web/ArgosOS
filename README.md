@@ -25,6 +25,13 @@ AI-assisted document intake, version recommendation, archiving, and search for E
 
 These capabilities are being adapted, not removed. Cloud deployment will require authentication, per-user authorization, managed credentials, and connector-specific permission checks before endpoints are exposed remotely.
 
+## Supported document formats
+
+- PDF, DOCX, XLSX, PPTX, TXT, Markdown, CSV.
+- PNG, JPG/JPEG, GIF, BMP, TIFF, and WebP images through OCR/Vision-assisted extraction where configured.
+
+Excel workbooks are opened in read-only/data-only mode; macros are not executed. PowerPoint extraction reads slide text and table cells.
+
 ## Target architecture
 
 - `frontend/`: Electron + React + TypeScript desktop client.
