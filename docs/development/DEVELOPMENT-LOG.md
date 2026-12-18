@@ -135,3 +135,15 @@ The repository tree contains 131 entries and includes:
 - Confirmed no feature module is currently approved for deletion.
 - Defined the shared application service as the common business-logic boundary for REST, MCP, and background jobs.
 - Identified authentication, SharePoint storage, PostgreSQL migration, user-scoped credentials, and Electron cloud-client separation as P1 prerequisites.
+
+
+## 2026-12-18 — EDI-DL-0006: Add temporary source-snapshot workflow for sandbox validation
+
+**Type:** Build / validation infrastructure  
+**Status:** Workflow committed; run pending
+
+- Added a branch-scoped GitHub Actions workflow that packages the exact pushed branch commit into a ZIP artifact.
+- The artifact is used only to transfer the complete source tree into the isolated ChatGPT sandbox for local build/test validation.
+- Artifact retention is limited to two days.
+- Workflow permissions are read-only for repository contents.
+- No application source files are changed by this workflow.
