@@ -124,3 +124,14 @@ The repository tree contains 131 entries and includes:
 ### Follow-up correction to EDI-DL-0004
 - Verified the Python project script table and corrected the line separator between the legacy `argos-mcp` command and the new `evexia-mcp` command.
 - Updated the README's supported-format section to explicitly list XLSX and PPTX.
+
+
+## 2026-12-18 — EDI-DL-0005: Publish module-level reuse and migration matrix
+
+**Type:** Engineering planning / source governance  
+**Status:** Committed
+
+- Added `docs/development/REUSE-MATRIX.md` with file-level retain/refactor/reassess decisions across backend, desktop, build, migrations, and tests.
+- Confirmed no feature module is currently approved for deletion.
+- Defined the shared application service as the common business-logic boundary for REST, MCP, and background jobs.
+- Identified authentication, SharePoint storage, PostgreSQL migration, user-scoped credentials, and Electron cloud-client separation as P1 prerequisites.
