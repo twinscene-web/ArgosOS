@@ -28,7 +28,8 @@ PyMuPDF = "^1.26.4"
 mcp = ">=2,<3"
 
 [tool.poetry.scripts]
-argos-mcp = "app.mcp.server:main"\nevexia-mcp = "app.mcp.server:main"
+argos-mcp = "app.mcp.server:main"
+evexia-mcp = "app.mcp.server:main"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.4.3"
