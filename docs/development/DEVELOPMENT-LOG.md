@@ -119,3 +119,8 @@ The repository tree contains 131 entries and includes:
 - Excel macros are not executed; extraction reads workbook values only.
 - This closes a gap between the Evexia MVP supported-format requirements and the upstream extractor.
 - Runtime tests and dependency installation have not been executed in this environment.
+
+
+### Follow-up correction to EDI-DL-0004
+- Verified the Python project script table and corrected the line separator between the legacy `argos-mcp` command and the new `evexia-mcp` command.
+- Updated the README's supported-format section to explicitly list XLSX and PPTX.
