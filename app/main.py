@@ -34,8 +34,8 @@ async def lifespan(app):
 
 app = FastAPI(
     lifespan=lifespan,
-    title="ArgosOS Backend",
-    description="Intelligent file analysis and document management backend",
+    title="Evexia Document Intelligence API",
+    description="Evexia document intake, AI-assisted archiving, and search API",
     version="1.0.0"
 )
 
@@ -124,7 +124,7 @@ def get_tool_service() -> ArgosToolService:
 
 @app.get("/")
 async def root():
-    return {"message": "ArgosOS Backend API", "version": "1.0.0"}
+    return {"message": "Evexia Document Intelligence API", "version": "1.0.0"}
 
 
 @app.get("/api/email/status")
@@ -694,5 +694,5 @@ async def delete_document(
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""
-    return {"status": "healthy", "message": "ArgosOS Backend is running"}
+    return {"status": "healthy", "message": "Evexia Document Intelligence API is running"}
 
