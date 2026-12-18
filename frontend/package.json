@@ -1,5 +1,5 @@
 {
-  "name": "argos-os-frontend",
+  "name": "evexia-document-intelligence-desktop",
   "private": true,
   "version": "1.0.0",
   "main": "electron/main.js",
@@ -43,8 +43,8 @@
     "vite": "^7.1.2"
   },
   "build": {
-    "appId": "com.argos.os",
-    "productName": "ArgosOS",
+    "appId": "com.evexia.documentintelligence",
+    "productName": "Evexia Document Intelligence",
     "directories": {
       "output": "dist-electron"
     },
