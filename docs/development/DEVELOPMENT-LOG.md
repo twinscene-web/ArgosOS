@@ -104,3 +104,18 @@ The repository tree contains 131 entries and includes:
 ### Validation
 - Source review confirms the configured URL is now used.
 - Test execution has not been run in this environment. PostgreSQL runtime validation still requires the PostgreSQL driver and a test database.
+
+
+## 2026-12-18 — EDI-DL-0004: Add native XLSX and PPTX text extraction
+
+**Type:** Document ingestion / format support  
+**Status:** Code committed; runtime test execution pending
+
+- Added XLSX and PPTX MIME types to the extraction registry and upload validator.
+- Added XLSX extraction using openpyxl in read-only/data-only mode; non-empty cell values are grouped by worksheet.
+- Added PPTX extraction using python-pptx; slide text and table cell values are grouped by slide.
+- Added `openpyxl` and `python-pptx` dependencies.
+- Added unit tests for workbook extraction, slide text extraction, and upload validation.
+- Excel macros are not executed; extraction reads workbook values only.
+- This closes a gap between the Evexia MVP supported-format requirements and the upstream extractor.
+- Runtime tests and dependency installation have not been executed in this environment.
