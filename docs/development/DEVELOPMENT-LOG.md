@@ -82,3 +82,25 @@ The repository tree contains 131 entries and includes:
 - Preserved the upstream MIT LICENSE unchanged.
 - No feature modules were deleted.
 - Build, lint, and test execution remain pending because this GitHub workflow can commit and inspect source but does not execute the repository's Python/Node build commands.
+
+
+## 2026-12-18 — EDI-DL-0003: Make database engine honor deployment configuration
+
+**Type:** Backend implementation / portability  
+**Status:** Code committed; runtime test execution pending
+
+### Finding
+- `app/config.py` already exposed `DATABASE_URL`, but `app/db/engine.py` ignored it and hardcoded a SQLite database at `./data/argos.db`.
+- This prevented the planned hybrid backend from selecting PostgreSQL through configuration.
+
+### Change
+- Changed the default local database URL to `sqlite:///./data/argos.db`, preserving the existing local data directory convention.
+- Added `create_database_engine(database_url)` and made the shared engine use `settings.database_url`.
+- Applied SQLite-only `check_same_thread=False` only to SQLite URLs; non-SQLite backends no longer receive SQLite connection arguments.
+- Enabled SQLAlchemy `pool_pre_ping` and removed logging of full database URLs to avoid accidental credential disclosure.
+- Preserved the existing `SessionLocal`, `get_db`, `get_db_session`, and `create_tables` interfaces for compatibility.
+- Added a focused SQLite engine smoke test.
+
+### Validation
+- Source review confirms the configured URL is now used.
+- Test execution has not been run in this environment. PostgreSQL runtime validation still requires the PostgreSQL driver and a test database.
